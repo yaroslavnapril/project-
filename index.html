@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIGARO & CO — Агентство нестандартных решений</title>
+  <title>Фигаро — быстрые решения</title>
   <style>
     :root {
-      --bg: #000000;
-      --surface: #0a0d0c;
-      --surface-elevated: #111615;
-      --emerald: #1B594E;
-      --emerald-light: #277a6b;
-      --silver: #e2e6e5;
-      --silver-muted: #8a9491;
-      --border: #1f2927;
-      --gold: #c9a96e;
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --text: #1A1A1A;
+      --text-soft: #5C5C5C;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --border: #E5E0D8;
+      --quote-bg: #F0EDE6;
     }
 
     * {
@@ -25,246 +24,147 @@
 
     body {
       background-color: var(--bg);
-      color: var(--silver);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 24px 16px 48px;
+      justify-content: center;
+      padding: 20px 16px;
     }
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 480px;
     }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .brand span {
-      color: var(--emerald-light);
-    }
-
-    .badge {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border: 1px solid var(--emerald);
-      color: var(--emerald-light);
-      border-radius: 2px;
+    .top-bar {
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-soft);
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 28px 22px;
-      border-radius: 4px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      margin-bottom: 8px;
-      font-weight: 600;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
 
     h1 {
       font-size: 26px;
-      font-weight: 600;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      color: #ffffff;
-    }
-
-    p.subtitle {
-      font-size: 15px;
-      color: var(--silver-muted);
-      margin-bottom: 24px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 16px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 18px;
       font-weight: 700;
-      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text);
     }
 
-    .stat-label {
-      font-size: 11px;
-      color: var(--silver-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 2px;
+    p.lead {
+      font-size: 16px;
+      color: var(--text-soft);
+      margin-bottom: 24px;
     }
 
     .btn {
-      display: inline-block;
+      display: block;
       width: 100%;
-      background-color: var(--emerald);
-      color: #ffffff;
-      border: 1px solid var(--emerald-light);
-      padding: 15px 20px;
-      font-size: 14px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 16px 20px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      border-radius: 12px;
       cursor: pointer;
-      border-radius: 3px;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.15s ease;
       text-align: center;
     }
 
     .btn:hover {
-      background-color: var(--emerald-light);
+      background-color: var(--accent-hover);
     }
 
-    .btn-outline {
-      background: transparent;
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-soft);
       border: 1px solid var(--border);
-      color: var(--silver-muted);
-      margin-top: 14px;
+      margin-top: 12px;
+      font-size: 15px;
+      padding: 14px 20px;
     }
 
-    .btn-outline:hover {
-      border-color: var(--silver-muted);
-      color: #ffffff;
-      background: transparent;
+    .btn-secondary:hover {
+      background-color: var(--bg);
+      color: var(--text);
     }
 
-    .case-list {
+    .choices {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .case-btn {
-      background: var(--surface-elevated);
+    .choice-btn {
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--silver);
+      border-radius: 12px;
       padding: 16px;
       text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
       cursor: pointer;
-      border-radius: 3px;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
 
-    .case-btn:hover {
-      border-color: var(--emerald-light);
-      background: #131c1a;
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: #EFF4FF;
     }
 
-    .case-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .case-sub {
-      font-size: 13px;
-      color: var(--silver-muted);
-    }
-
-    /* Карточка решения */
-    .dossier {
-      background: var(--surface);
-      border: 1px solid var(--emerald);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .dossier-header {
-      background: var(--emerald);
-      color: #ffffff;
-      padding: 13px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .dossier-body {
-      padding: 24px 20px;
-    }
-
-    .solution-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 16px;
-    }
-
-    .steps {
+    .advice-list {
       list-style: none;
       margin-bottom: 20px;
     }
 
-    .steps li {
+    .advice-list li {
       position: relative;
-      padding-left: 26px;
+      padding-left: 22px;
       margin-bottom: 12px;
-      font-size: 14px;
-      color: var(--silver);
+      font-size: 16px;
+      color: var(--text);
     }
 
-    .steps li::before {
-      content: attr(data-step);
+    .advice-list li::before {
+      content: "•";
       position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--gold);
+      left: 4px;
+      top: -1px;
+      color: var(--accent);
+      font-size: 20px;
       font-weight: 700;
-      font-size: 13px;
     }
 
-    blockquote {
+    .quote-box {
+      background: var(--quote-bg);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 15px;
       font-style: italic;
-      font-size: 14px;
-      color: var(--silver-muted);
-      padding: 14px 16px;
-      border-left: 3px solid var(--emerald-light);
-      background: var(--surface-elevated);
-      margin-bottom: 18px;
+      color: var(--text);
+      margin-bottom: 20px;
     }
 
-    blockquote cite {
+    .quote-author {
       display: block;
       font-style: normal;
-      font-size: 12px;
-      color: var(--gold);
+      font-size: 13px;
+      color: var(--text-soft);
       margin-top: 8px;
     }
 
@@ -273,142 +173,141 @@
     }
 
     footer {
-      margin-top: 24px;
+      margin-top: 18px;
       text-align: center;
-      font-size: 12px;
-      color: var(--silver-muted);
+      font-size: 13px;
+      color: var(--text-soft);
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <header>
-      <div class="brand">FIGARO <span>& CO</span></div>
-      <div class="badge">СЕВИЛЬЯ • 1778</div>
-    </header>
+    <div class="top-bar">Помощник Фигаро</div>
 
-    <!-- ЭКРАН 1: ПРЕЗЕНТАЦИЯ АГЕНТСТВА -->
+    <!-- ЭКРАН 1 -->
     <section id="screen-home" class="card">
-      <div class="eyebrow">Консьерж-сервис нестандартных решений</div>
-      <h1>«Фигаро здесь, Фигаро там»: решим любую вашу проблему за 24 часа</h1>
-      <p class="subtitle">
-        Влиятельный начальник вставляет палки в колеса? Горит дедлайн? Интриги угрожают вашему счастью? Основатель агентства Фигаро — цирюльник, драматург и мастер импровизации — превратит любой кризис в вашу победу.
+      <h1>Выход есть из любой запутанной истории</h1>
+      <p class="lead">
+        Фигаро — главный герой комедии Пьера Бомарше. Он не богач и не дворянин, но за один день легко переигрывает сильных мира сего с помощью ума и чувства юмора. Выберите свою ситуацию и узнайте, как бы поступил он.
       </p>
-
-      <div class="stats-row">
-        <div>
-          <div class="stat-num">24 ч</div>
-          <div class="stat-label">На любой кейс</div>
-        </div>
-        <div>
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Силой остроумия</div>
-        </div>
-        <div>
-          <div class="stat-num">0</div>
-          <div class="stat-label">Скучных правил</div>
-        </div>
-      </div>
-
-      <button class="btn" onclick="openCases()">Выбрать свою ситуацию</button>
+      <button class="btn" onclick="openChoices()">Выбрать ситуацию</button>
     </section>
 
-    <!-- ЭКРАН 2: ВЫБОР СИТУАЦИИ -->
-    <section id="screen-cases" class="card hidden">
-      <div class="eyebrow">Шаг 1 из 1 • Диагностика</div>
-      <h1>С какой задачей вы пришли к Фигаро?</h1>
-      <p class="subtitle">Выберите сценарий, который ближе всего к вашей текущей ситуации:</p>
+    <!-- ЭКРАН 2 -->
+    <section id="screen-choices" class="card hidden">
+      <h1>Что у вас случилось?</h1>
+      <p class="lead">Нажмите на вариант, который подходит вам сейчас:</p>
 
-      <div class="case-list">
-        <button class="case-btn" onclick="showSolution('boss')">
-          <div class="case-title">1. Влиятельный человек злоупотребляет властью</div>
-          <div class="case-sub">Начальник или преподаватель давит статусом и мешает вашим планам</div>
+      <div class="choices">
+        <button class="choice-btn" onclick="showAdvice('boss')">
+          Начальник или преподаватель давит авторитетом
         </button>
-
-        <button class="case-btn" onclick="showSolution('deadline')">
-          <div class="case-title">2. Полный провал по срокам и внезапная проверка</div>
-          <div class="case-sub">Нужно выкрутиться здесь и сейчас, имея минимум ресурсов</div>
+        <button class="choice-btn" onclick="showAdvice('deadline')">
+          Всё горит, времени совсем не осталось
         </button>
-
-        <button class="case-btn" onclick="showSolution('rumors')">
-          <div class="case-title">3. Вокруг вас плетут интриги и распускают слухи</div>
-          <div class="case-sub">Кто-то пытается поссорить вас с близкими или подставить</div>
+        <button class="choice-btn" onclick="showAdvice('rumors')">
+          Вокруг плетут интриги и пытаются поссорить
         </button>
-
-        <button class="case-btn" onclick="showSolution('future')">
-          <div class="case-title">4. Непонятно, куда двигаться дальше по жизни</div>
-          <div class="case-sub">Вы перепробовали разные профессии и ищете свое место</div>
+        <button class="choice-btn" onclick="showAdvice('future')">
+          Непонятно, чем заниматься дальше в жизни
         </button>
       </div>
     </section>
 
-    <!-- ЭКРАН 3: ПЛАН ОТ ФИГАРО -->
-    <section id="screen-result" class="hidden">
-      <div class="dossier">
-        <div class="dossier-header">
-          <span>СЕКРЕТНЫЙ ПРОТОКОЛ № 1784</span>
-          <span>СТАТУС: ОДОБРЕНО</span>
-        </div>
-        <div class="dossier-body">
-          <div class="eyebrow">Персональная стратегия</div>
-          <div id="sol-title" class="solution-title"></div>
+    <!-- ЭКРАН 3 -->
+    <section id="screen-result" class="card hidden">
+      <h1 id="res-title"></h1>
+      <ul id="res-list" class="advice-list"></ul>
 
-          <ul id="sol-steps" class="steps"></ul>
-
-          <blockquote>
-            <span id="sol-quote"></span>
-            <cite id="sol-cite"></cite>
-          </blockquote>
-
-          <button class="btn btn-outline" onclick="openCases()">Выбрать другую ситуацию</button>
-        </div>
+      <div class="quote-box">
+        <span id="res-quote"></span>
+        <span id="res-author" class="quote-author"></span>
       </div>
+
+      <button class="btn" onclick="openChoices()">Выбрать другую ситуацию</button>
+      <button class="btn btn-secondary" onclick="goHome()">На главную</button>
     </section>
 
     <footer>
-      Промо-проект к комедии Пьера Бомарше «Безумный день, или Женитьба Фигаро»
+      По комедии П. Бомарше «Женитьба Фигаро» (1778)
     </footer>
   </div>
 
   <script>
-    const solutions = {
+    const data = {
       boss: {
-        title: "Операция «Зеркало для графа»",
-        steps: [
-          "Не вступайте в лобовой спор: у противника выше должность, но у вас — быстрее работает голова.",
-          "Сыграйте на его самолюбии: позвольте ему думать, что он контролирует ситуацию, пока вы меняете декорации.",
-          "Поймайте оппонента на его же собственных правилах и при свидетелях — публичная ирония обезоруживает лучше любого скандала."
+        title: "Как переиграть того, у кого больше власти",
+        tips: [
+          "Не спорьте в лоб — дайте человеку поверить, что он всё контролирует.",
+          "Используйте его же правила и самолюбие против него.",
+          "Сохраняйте спокойствие и легкую улыбку: уверенность сбивает спесь лучше крика."
         ],
-        quote: "«Вы потрудились только родиться, и больше ничего! В то время как я, черт возьми, затерянный в безвестной толпе, должен был развернуть столько знаний и расчета, чтобы только существовать!»",
-        cite: "— Монолог Фигаро (Действие V, явление 3)"
+        quote: "«Вы потрудились только родиться, и больше ничего! А мне пришлось развернуть столько знаний и расчета, чтобы только существовать».",
+        author: "Фигаро, действие V"
       },
       deadline: {
-        title: "Протокол «Безумный день»",
-        steps: [
-          "Откажитесь от паники: когда времени в обрез, импровизация работает надежнее громоздких планов.",
-          "Объедините усилия с союзниками — в одиночку не вытянуть даже гению, а слаженная команда творит чудеса.",
-          "Если потеряли документ или забыли деталь — действуйте с абсолютной уверенностью, будто так и было задумано."
+        title: "Что делать, когда всё горит",
+        tips: [
+          "Не паникуйте: в хаосе импровизация работает лучше длинных планов.",
+          "Попросите помощи у друзей — в команде вы вытянете даже безнадежное дело.",
+          "Если что-то пошло не так, делайте вид, что именно так и было задумано."
         ],
         quote: "«Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».",
-        cite: "— Фигаро (Действие I, явление 2)"
+        author: "Фигаро, действие I"
       },
       rumors: {
-        title: "Контринтрига «Свадебный переполох»",
-        steps: [
-          "Не оправдывайтесь перед сплетниками — оправдания только придают вес чужой выдумке.",
-          "Устройте интриганам очную ставку: перепутайте им карты так, чтобы они сами запутались в собственных версиях.",
-          "Доверяйте тем, кто рядом с вами в деле, а не анонимным запискам и чужим пересудам."
+        title: "Как разрушить чужую интригу",
+        tips: [
+          "Не оправдывайтесь — оправдания только подпитывают сплетни.",
+          "Сведите интриганов лицом к лицу, чтобы они сами запутались в своих словах.",
+          "Доверяйте близким напрямую, а не чужим запискам и намекам."
         ],
-        quote: "«Интрига? В ней я как рыба в воде! Дайте мне только повод — и я переверну весь замок вверх дном».",
-        cite: "— По мотивам комедии П. Бомарше «Женитьба Фигаро»"
+        quote: "«Интрига? В ней я как рыба в воде! Дайте повод — и я переверну весь замок».",
+        author: "По мотивам комедии Бомарше"
       },
       future: {
-        title: "Маршрут «Селф-мейд XVIII века»",
-        steps: [
-          "Не бойтесь менять сферы: сам автор пьесы Пьер Бомарше был часовщиком, музыкантом, коммерсантом, дипломатом и драматургом.",
-          "Относитесь к неудачам как к опыту: каждая закрытая дверь открывает вход в более интересную авантюру.",
-          "Делайте ставку на собственный ум, энергию и чувство юмора — это единственный капитал, который нельзя отнять."
+        title: "Когда ищешь свое место в жизни",
+        tips: [
+          "Не бойтесь пробовать разное: сам автор пьесы Бомарше был часовщиком, музыкантом, дипломатом и писателем.",
+          "Любую неудачу воспринимайте как поворот сюжета, а не конец истории.",
+          "Делайте ставку на свой ум и смекалку — это капитал, который всегда с вами."
         ],
         quote: "«Без свободы критики никакая похвала не может быть приятна».",
-        cite
+        author: "Фигаро, действие V"
+      }
+    };
+
+    function openChoices() {
+      document.getElementById("screen-home").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-choices").classList.remove("hidden");
+    }
+
+    function goHome() {
+      document.getElementById("screen-choices").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-home").classList.remove("hidden");
+    }
+
+    function showAdvice(key) {
+      const item = data[key];
+      document.getElementById("res-title").innerText = item.title;
+
+      const list = document.getElementById("res-list");
+      list.innerHTML = "";
+      item.tips.forEach(text => {
+        const li = document.createElement("li");
+        li.innerText = text;
+        list.appendChild(li);
+      });
+
+      document.getElementById("res-quote").innerText = item.quote;
+      document.getElementById("res-author").innerText = item.author;
+
+      document.getElementById("screen-choices").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
