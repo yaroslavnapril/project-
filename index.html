@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Премьера: Женитьба Фигаро — Пьер Бомарше</title>
+  <title>Премьера: Безумный день, или Женитьба Фигаро</title>
   <style>
     :root {
-      --bg: #F7F4EE;
-      --card: #FFFFFF;
-      --text: #18181B;
-      --muted: #52525B;
-      --accent: #1E3A8A;
-      --accent-hover: #172554;
-      --gold: #B45309;
-      --border: #E4E0D8;
-      --soft-bg: #EFECE6;
+      --bg-parchment: #F5EFE4;
+      --card-bg: #FCF9F2;
+      --burgundy: #5C1123;
+      --burgundy-dark: #3B0915;
+      --burgundy-light: #7A1931;
+      --gold: #B08236;
+      --gold-light: #D4AF6A;
+      --gold-soft: #EFE3C8;
+      --text: #23171A;
+      --muted: #5E4B4F;
+      --border: #D9C8A9;
     }
 
     * {
@@ -24,88 +26,283 @@
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--bg-parchment);
+      /* Тонкий дворянский узор на фоне */
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(176, 130, 54, 0.09) 2px, transparent 0),
+        radial-gradient(circle at 75px 75px, rgba(92, 17, 35, 0.06) 2px, transparent 0);
+      background-size: 100px 100px;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-      padding: 20px 16px 48px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.55;
+      padding-bottom: 50px;
+    }
+
+    /* Театральный бордовый занавес сверху */
+    .curtain-top {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--burgundy-dark) 0px,
+          var(--burgundy) 22px,
+          var(--burgundy-light) 36px,
+          var(--burgundy) 50px,
+          var(--burgundy-dark) 72px
+        );
+      padding: 26px 16px 34px;
+      text-align: center;
+      color: #FDF8EE;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(59, 9, 21, 0.35);
+      overflow: hidden;
+    }
+
+    /* Декоративные фестоны занавеса снизу */
+    .curtain-top::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 18px;
+      background: radial-gradient(circle at 18px 0, var(--burgundy-dark) 16px, transparent 17px);
+      background-size: 36px 18px;
+    }
+
+    .theater-sub {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .theater-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
     }
 
     .container {
-      max-width: 540px;
-      margin: 0 auto;
+      max-width: 560px;
+      margin: 24px auto 0;
+      padding: 0 16px;
     }
 
-    .poster-header {
-      text-align: center;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
+    /* Карточка с двойной дворянской рамкой */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      box-shadow:
+        0 6px 22px rgba(59, 9, 21, 0.07),
+        inset 0 0 0 4px var(--card-bg),
+        inset 0 0 0 5px rgba(176, 130, 54, 0.45);
     }
 
-    .label {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
+    .ornament {
+      text-align: center;
       color: var(--gold);
-      background: #FEF3C7;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
+      font-size: 18px;
+      letter-spacing: 0.3em;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 4px;
     }
 
     h1 {
       font-size: 28px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-weight: 700;
+      line-height: 1.22;
+      text-align: center;
+      color: var(--burgundy-dark);
+      margin-bottom: 14px;
     }
 
     h2 {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text);
+      text-align: center;
+      color: var(--burgundy-dark);
+      margin-bottom: 16px;
     }
 
     p.lead {
       font-size: 16px;
       color: var(--muted);
-      margin-bottom: 22px;
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .btn {
+    /* Кнопка покупки билета */
+    .btn-buy {
       display: block;
       width: 100%;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      border: none;
+      background: linear-gradient(180deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
+      color: #FDF8EE;
+      border: 1px solid var(--gold-light);
       padding: 16px 20px;
-      font-size: 16px;
-      font-weight: 600;
-      border-radius: 12px;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      box-shadow: 0 4px 14px rgba(92, 17, 35, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(92, 17, 35, 0.4);
+    }
+
+    .btn-buy:active {
+      transform: translateY(0);
+    }
+
+    /* Театральный билет */
+    .ticket {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #FDF9F0 0%, #F4E9D2 100%);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 22px 18px;
+      position: relative;
       text-align: center;
+      box-shadow: 0 8px 20px rgba(59, 9, 21, 0.12);
+      animation: fadeIn 0.35s ease;
     }
 
-    .btn:hover {
-      background-color: var(--accent-hover);
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
+    .ticket-seal {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      border: 2px dashed var(--gold-light);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(92, 17, 35, 0.3);
+    }
+
+    .ticket-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .ticket-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin-bottom: 6px;
+    }
+
+    .ticket-date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .ticket-seat-box {
+      display: inline-block;
+      background: var(--burgundy-dark);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* Вторая интерактивная кнопка внутри билета */
+    .btn-backstage {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy);
+      padding: 11px 14px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-backstage:hover {
+      background: var(--burgundy);
+      color: #FDF8EE;
+    }
+
+    .secret-scroll {
+      margin-top: 14px;
+      padding: 14px;
+      background: #FCF9F2;
+      border: 1px dashed var(--burgundy);
+      border-radius: 8px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .secret-scroll strong {
+      display: block;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .passphrase {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      color: var(--burgundy-dark);
+    }
+
+    /* Блоки преимуществ */
     .reasons {
       display: flex;
       flex-direction: column;
@@ -125,8 +322,8 @@
     .reason-title {
       font-size: 16px;
       font-weight: 700;
+      color: var(--burgundy-dark);
       margin-bottom: 4px;
-      color: var(--text);
     }
 
     .reason-desc {
@@ -134,6 +331,7 @@
       color: var(--muted);
     }
 
+    /* Действующие лица */
     .cast-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -141,16 +339,17 @@
     }
 
     .cast-card {
-      background: var(--soft-bg);
-      border-radius: 12px;
+      background: #F6EFE0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 14px;
     }
 
     .cast-name {
       font-size: 15px;
       font-weight: 700;
+      color: var(--burgundy-dark);
       margin-bottom: 4px;
-      color: var(--text);
     }
 
     .cast-role {
@@ -159,59 +358,20 @@
     }
 
     .author-box {
-      background: var(--soft-bg);
-      border-radius: 12px;
+      background: #F6EFE0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 16px;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text);
     }
 
     .author-box p {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .author-box p:last-child {
       margin-bottom: 0;
-    }
-
-    /* Всплывающий / открывающийся билет */
-    .ticket-box {
-      margin-top: 18px;
-      border: 2px dashed var(--accent);
-      background: #EFF6FF;
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .ticket-head {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .ticket-show {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .ticket-info {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .ticket-seat {
-      display: inline-block;
-      background: var(--accent);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 8px 16px;
-      border-radius: 8px;
     }
 
     .hidden {
@@ -222,55 +382,73 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 20px;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="poster-header">Париж • Театр Французской комедии</div>
+  <!-- ТЕАТРАЛЬНЫЙ ЗАНАВЕС -->
+  <div class="curtain-top">
+    <div class="theater-sub">Париж • Королевский театр</div>
+    <div class="theater-name">Театр Французской комедии</div>
+  </div>
 
-    <!-- ГЛАВНЫЙ БЛОК АФИШИ -->
+  <div class="container">
+
+    <!-- ГЛАВНАЯ АФИША -->
     <section class="card">
-      <div class="label">Главная премьера XVIII века</div>
+      <div class="ornament">❖ ❖ ❖</div>
+      <div class="badge">Главная премьера XVIII века</div>
       <h1>Безумный день, или Женитьба Фигаро</h1>
       <p class="lead">
-        Комедия Пьера Бомарше, которую король Людовик XVI запрещал 6 лет. Один день, один замок, десятки интриг и остроумный слуга, который переиграл своего хозяина.
+        Скандальная комедия Пьера Бомарше, которую король Людовик XVI запрещал шесть лет. Один день, один замок, десятки интриг и находчивый слуга, оставивший в дураках знатного вельможу.
       </p>
 
-      <button id="book-btn" class="btn" onclick="getTicket()">Получить билет на премьеру</button>
+      <button id="buy-btn" class="btn-buy" onclick="buyTicket()">Купить билет на премьеру</button>
 
-      <div id="ticket" class="ticket-box hidden">
-        <div class="ticket-head">Ваш пригласительный билет</div>
-        <div class="ticket-show">«Женитьба Фигаро»</div>
-        <div class="ticket-info">27 апреля 1784 года • Начало в 18:00</div>
-        <div id="seat-number" class="ticket-seat">Партер, ряд 3, место 12</div>
+      <!-- ВЫПАДАЮЩИЙ БИЛЕТ -->
+      <div id="ticket-box" class="ticket hidden">
+        <div class="ticket-seal">Ф</div>
+        <div class="ticket-kicker">Именной билет в зрительный зал</div>
+        <div class="ticket-title">«Женитьба Фигаро»</div>
+        <div class="ticket-date">27 апреля 1784 года • Начало в 18:00</div>
+        <div id="seat-label" class="ticket-seat-box">Партер, ряд 2, место 14</div>
+
+        <button class="btn-backstage" onclick="openBackstage()">Заглянуть за кулисы перед спектаклем</button>
+
+        <div id="secret-box" class="secret-scroll hidden">
+          <strong>Секретная записка суфлёра</strong>
+          <div id="secret-fact"></div>
+          <div id="secret-quote" class="passphrase"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ПОЧЕМУ СТОИТ ПОСМОТРЕТЬ / ПРОЧИТАТЬ -->
+    <!-- 3 ПРИЧИНЫ -->
     <section class="card">
-      <h2>3 причины познакомиться с пьесой</h2>
+      <div class="ornament">❧</div>
+      <h2>3 причины увидеть эту комедию</h2>
       <div class="reasons">
         <div class="reason-item">
-          <div class="reason-title">1. Бешеный ритм за 24 часа</div>
-          <div class="reason-desc">Все события происходят за одни сутки. Переодевания, тайные записки, ночные встречи в саду и ни одной скучной сцены.</div>
+          <div class="reason-title">I. Бешеный ритм за 24 часа</div>
+          <div class="reason-desc">Все события происходят за одни сутки: переодевания, перехваченные письма, ночные свидания в саду и ни одной скучной минуты.</div>
         </div>
         <div class="reason-item">
-          <div class="reason-title">2. Победа ума над статусом</div>
-          <div class="reason-desc">Впервые в мировой литературе простой парень без титула и денег оказывается умнее и благороднее знатного вельможи.</div>
+          <div class="reason-title">II. Победа остроумия над титулом</div>
+          <div class="reason-desc">Впервые в истории сцены простой парень без знатного рода оказывается умнее и благороднее своего хозяина-графа.</div>
         </div>
         <div class="reason-item">
-          <div class="reason-title">3. Юмор, ставший классикой</div>
-          <div class="reason-desc">Именно из этой пьесы пришли фразы «Фигаро здесь, Фигаро там» и «Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».</div>
+          <div class="reason-title">III. Юмор, ставший крылатым</div>
+          <div class="reason-desc">Именно отсюда пришли фразы «Фигаро здесь, Фигаро там» и «Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».</div>
         </div>
       </div>
     </section>
 
-    <!-- ГЕРОИ -->
+    <!-- ДЕЙСТВУЮЩИЕ ЛИЦА -->
     <section class="card">
-      <h2>Кто в главных ролях</h2>
+      <div class="ornament">❧</div>
+      <h2>Действующие лица</h2>
       <div class="cast-grid">
         <div class="cast-card">
           <div class="cast-name">Фигаро</div>
@@ -278,40 +456,66 @@
         </div>
         <div class="cast-card">
           <div class="cast-name">Сюзанна</div>
-          <div class="cast-role">Невеста Фигаро, умная и находчивая горничная</div>
+          <div class="cast-role">Невеста Фигаро, остроумная и смелая горничная</div>
         </div>
         <div class="cast-card">
           <div class="cast-name">Граф Альмавива</div>
-          <div class="cast-role">Хозяин замка, который решил расстроить свадьбу</div>
+          <div class="cast-role">Владелец замка, решивший расстроить их свадьбу</div>
         </div>
         <div class="cast-card">
           <div class="cast-name">Графиня Розина</div>
-          <div class="cast-role">Жена графа, помогающая проучить мужа</div>
+          <div class="cast-role">Супруга графа, помогающая проучить неверного мужа</div>
         </div>
       </div>
     </section>
 
     <!-- ОБ АВТОРЕ -->
     <section class="card">
-      <h2>Кто написал эту комедию</h2>
+      <div class="ornament">❧</div>
+      <h2>Об авторе пьесы</h2>
       <div class="author-box">
-        <p><strong>Пьер Бомарше (1732–1799)</strong> — человек, чья жизнь не уступает приключенческому роману.</p>
-        <p>Сын парижского часовщика без дворянского титула, он изобрёл новый часовой механизм, учил музыке дочерей короля, выполнял секретные дипломатические поручения и поставлял оружие для Американской революции.</p>
+        <p><strong>Пьер Бомарше (1732–1799)</strong> — драматург, чья собственная жизнь похожа на приключенческий роман.</p>
+        <p>Сын парижского часовщика без дворянского титула, он изобрёл новый часовой механизм, учил игре на арфе дочерей короля, выполнял тайные дипломатические миссии и поставлял оружие для Американской революции.</p>
       </div>
     </section>
 
     <footer>
-      Промо-афиша по курсу истории мировой литературы
+      Театральная афиша по курсу истории мировой литературы
     </footer>
   </div>
 
   <script>
-    function getTicket() {
-      const row = Math.floor(Math.random() * 8) + 1;
-      const seat = Math.floor(Math.random() * 24) + 1;
-      document.getElementById("seat-number").innerText = "Партер, ряд " + row + ", место " + seat;
-      document.getElementById("ticket").classList.remove("hidden");
-      document.getElementById("book-btn").innerText = "Билет оформлен";
+    const backstageSecrets = [
+      {
+        fact: "На премьере 27 апреля 1784 года в Париже публика начала занимать очередь в театр с раннего утра — в давке зрители выломали двери и разбили стёкла в кассах.",
+        quote: "Пароль для входа в партер: «Я спешу посмеяться над всем, иначе мне пришлось бы заплакать»."
+      },
+      {
+        fact: "Король Людовик XVI, прослушав пьесу в рукописи, воскликнул: «Это отвратительно! Чтобы разрешить эту пьесу, нужно разрушить Бастилию». Через пять лет после премьеры Бастилия пала.",
+        quote: "Пароль для входа в партер: «Вы потрудились только родиться, и больше ничего!»"
+      },
+      {
+        fact: "Всего через два года после парижской премьеры композитор Вольфганг Амадей Моцарт написал по этой пьесе свою знаменитую оперу «Свадьба Фигаро».",
+        quote: "Пароль для входа в партер: «Без свободы критики никакая похвала не может быть приятна»."
+      }
+    ];
+
+    function buyTicket() {
+      const places = ["Партер", "Бельэтаж", "Ложа бенуара", "Амфитеатр"];
+      const zone = places[Math.floor(Math.random() * places.length)];
+      const row = Math.floor(Math.random() * 6) + 1;
+      const seat = Math.floor(Math.random() * 20) + 1;
+
+      document.getElementById("seat-label").innerText = zone + ", ряд " + row + ", место " + seat;
+      document.getElementById("ticket-box").classList.remove("hidden");
+      document.getElementById("buy-btn").innerText = "Билет куплен — вы в списке гостей";
+    }
+
+    function openBackstage() {
+      const item = backstageSecrets[Math.floor(Math.random() * backstageSecrets.length)];
+      document.getElementById("secret-fact").innerText = item.fact;
+      document.getElementById("secret-quote").innerText = item.quote;
+      document.getElementById("secret-box").classList.remove("hidden");
     }
   </script>
 </body>
