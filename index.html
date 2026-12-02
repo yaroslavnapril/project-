@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Фигаро — быстрые решения</title>
+  <title>Спроси Фигаро</title>
   <style>
     :root {
       --bg: #F6F4EF;
@@ -37,12 +37,12 @@
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
     }
 
     .top-bar {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-soft);
@@ -52,22 +52,73 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--text);
     }
 
     p.lead {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text-soft);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      resize: vertical;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .tags-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #EFF4FF;
     }
 
     .btn {
@@ -76,7 +127,7 @@
       background-color: var(--accent);
       color: #FFFFFF;
       border: none;
-      padding: 16px 20px;
+      padding: 15px 20px;
       font-size: 16px;
       font-weight: 600;
       border-radius: 12px;
@@ -93,9 +144,9 @@
       background-color: transparent;
       color: var(--text-soft);
       border: 1px solid var(--border);
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 15px;
-      padding: 14px 20px;
+      padding: 13px 20px;
     }
 
     .btn-secondary:hover {
@@ -103,61 +154,54 @@
       color: var(--text);
     }
 
-    .choices {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .choice-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: left;
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .choice-btn:hover {
-      border-color: var(--accent);
-      background: #EFF4FF;
+    .user-question-preview {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .advice-list {
       list-style: none;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .advice-list li {
       position: relative;
-      padding-left: 22px;
-      margin-bottom: 12px;
-      font-size: 16px;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      font-size: 15px;
       color: var(--text);
     }
 
     .advice-list li::before {
       content: "•";
       position: absolute;
-      left: 4px;
-      top: -1px;
+      left: 3px;
+      top: -2px;
       color: var(--accent);
       font-size: 20px;
       font-weight: 700;
     }
 
+    .story-note {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
     .quote-box {
       background: var(--quote-bg);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       font-size: 15px;
       font-style: italic;
       color: var(--text);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .quote-author {
@@ -165,7 +209,7 @@
       font-style: normal;
       font-size: 13px;
       color: var(--text-soft);
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .hidden {
@@ -173,7 +217,7 @@
     }
 
     footer {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       font-size: 13px;
       color: var(--text-soft);
@@ -183,130 +227,213 @@
 <body>
 
   <div class="container">
-    <div class="top-bar">Помощник Фигаро</div>
+    <div class="top-bar">Спроси Фигаро</div>
 
-    <!-- ЭКРАН 1 -->
-    <section id="screen-home" class="card">
-      <h1>Выход есть из любой запутанной истории</h1>
+    <!-- ЭКРАН ВВОДА ВОПРОСА -->
+    <section id="screen-ask" class="card">
+      <h1>Опишите свою проблему или задайте вопрос</h1>
       <p class="lead">
-        Фигаро — главный герой комедии Пьера Бомарше. Он не богач и не дворянин, но за один день легко переигрывает сильных мира сего с помощью ума и чувства юмора. Выберите свою ситуацию и узнайте, как бы поступил он.
+        Фигаро — находчивый герой комедии Пьера Бомарше. Напишите, что у вас случилось, и получите совет в духе XVIII века.
       </p>
-      <button class="btn" onclick="openChoices()">Выбрать ситуацию</button>
-    </section>
 
-    <!-- ЭКРАН 2 -->
-    <section id="screen-choices" class="card hidden">
-      <h1>Что у вас случилось?</h1>
-      <p class="lead">Нажмите на вариант, который подходит вам сейчас:</p>
+      <textarea id="question-input" placeholder="Например: боюсь завалить экзамен, поссорился с другом, не хватает денег или препод придирается..."></textarea>
 
-      <div class="choices">
-        <button class="choice-btn" onclick="showAdvice('boss')">
-          Начальник или преподаватель давит авторитетом
-        </button>
-        <button class="choice-btn" onclick="showAdvice('deadline')">
-          Всё горит, времени совсем не осталось
-        </button>
-        <button class="choice-btn" onclick="showAdvice('rumors')">
-          Вокруг плетут интриги и пытаются поссорить
-        </button>
-        <button class="choice-btn" onclick="showAdvice('future')">
-          Непонятно, чем заниматься дальше в жизни
-        </button>
+      <div class="tags-label">Или выберите быстрый пример:</div>
+      <div class="tags">
+        <button class="tag" onclick="fillTag('Начальник или преподаватель несправедливо придирается')">Придирается начальник</button>
+        <button class="tag" onclick="fillTag('Боюсь не сдать экзамен и всё провалить')">Страх перед экзаменом</button>
+        <button class="tag" onclick="fillTag('Проблемы в любви, ревность и недопонимание')">Сложности в любви</button>
+        <button class="tag" onclick="fillTag('Закончились деньги, не знаю, как заработать')">Нет денег</button>
       </div>
+
+      <button class="btn" onclick="findAnswer()">Получить совет Фигаро</button>
     </section>
 
-    <!-- ЭКРАН 3 -->
-    <section id="screen-result" class="card hidden">
+    <!-- ЭКРАН ОТВЕТА -->
+    <section id="screen-answer" class="card hidden">
+      <div id="user-q-display" class="user-question-preview"></div>
       <h1 id="res-title"></h1>
       <ul id="res-list" class="advice-list"></ul>
+      <div id="res-story" class="story-note"></div>
 
       <div class="quote-box">
         <span id="res-quote"></span>
         <span id="res-author" class="quote-author"></span>
       </div>
 
-      <button class="btn" onclick="openChoices()">Выбрать другую ситуацию</button>
-      <button class="btn btn-secondary" onclick="goHome()">На главную</button>
+      <button class="btn" onclick="askAgain()">Задать другой вопрос</button>
     </section>
 
     <footer>
-      По комедии П. Бомарше «Женитьба Фигаро» (1778)
+      По комедии Пьера Бомарше «Безумный день, или Женитьба Фигаро» (1778)
     </footer>
   </div>
 
   <script>
-    const data = {
-      boss: {
-        title: "Как переиграть того, у кого больше власти",
+    const knowledgeBase = [
+      {
+        keywords: ["любов", "девушк", "парен", "жен", "муж", "свадьб", "ревн", "измен", "расстал", "отношен", "влюб", "свидан", "сердц"],
+        title: "О любви, ревности и проверке чувств",
         tips: [
-          "Не спорьте в лоб — дайте человеку поверить, что он всё контролирует.",
-          "Используйте его же правила и самолюбие против него.",
-          "Сохраняйте спокойствие и легкую улыбку: уверенность сбивает спесь лучше крика."
+          "Не делайте поспешных выводов по одной случайной фразе или записке — в любви легко перепутать факты и домыслы.",
+          "Говорите с любимым человеком напрямую, а не через третьих лиц.",
+          "Настоящие чувства проверяются в сложных ситуациях, когда нужно действовать заодно."
         ],
-        quote: "«Вы потрудились только родиться, и больше ничего! А мне пришлось развернуть столько знаний и расчета, чтобы только существовать».",
-        author: "Фигаро, действие V"
+        story: "В пьесе Фигаро чуть не разрушил собственную свадьбу с Сюзанной из-за ревности, приняв чужую записку за доказательство измены. Всё спасла откровенность и чувство юмора.",
+        quote: "«Любить и быть любимым — вот единственное, ради чего стоит перевернуть весь замок вверх дном».",
+        author: "По мотивам комедии «Женитьба Фигаро»"
       },
-      deadline: {
-        title: "Что делать, когда всё горит",
+      {
+        keywords: ["начальн", "препод", "учител", "босс", "власт", "директор", "несправедлив", "давит", "статус", "придир", "униж", "команду"],
+        title: "Когда кто-то злоупотребляет властью",
         tips: [
-          "Не паникуйте: в хаосе импровизация работает лучше длинных планов.",
-          "Попросите помощи у друзей — в команде вы вытянете даже безнадежное дело.",
-          "Если что-то пошло не так, делайте вид, что именно так и было задумано."
+          "Не вступайте в грубый спор — человек при должности всё равно задавит вас статусом.",
+          "Используйте его собственные правила и самолюбие, чтобы обернуть ситуацию в свою пользу.",
+          "Сохраняйте достоинство и спокойную иронию: ум всегда сильнее громкого титула."
         ],
+        story: "Граф Альмавива обладал полной властью в замке и хотел расстроить свадьбу своего слуги. Но Фигаро переиграл его без единой драки — чистым расчётом.",
+        quote: "«Вы потрудились только родиться, и больше ничего! А мне пришлось развернуть столько знаний и расчета, чтобы только существовать».",
+        author: "Монолог Фигаро, действие V"
+      },
+      {
+        keywords: ["денег", "деньг", "долг", "бедн", "заработ", "финанс", "богат", "купит", "плат", "нищ", "кризис", "бизнес"],
+        title: "Когда не хватает денег или нужно раскрутиться",
+        tips: [
+          "Не ждите наследства или подарка судьбы — делайте ставку на свои навыки и предприимчивость.",
+          "Осваивайте смежные умения: чем больше вы умеете руками и головой, тем быстрее найдёте доход.",
+          "Не бойтесь начинать с малого — даже простой ремесленник может переиграть миллионера."
+        ],
+        story: "Сам автор пьесы Пьер Бомарше родился в семье обычного часовщика, но благодаря изобретательности, коммерческой хватке и смелости стал одним из богатейших людей Франции.",
+        quote: "«Тот, кто умеет управлять своими мыслями, рано или поздно научится управлять и своим кошельком».",
+        author: "В духе Пьера Бомарше"
+      },
+      {
+        keywords: ["экзамен", "зачет", "учеб", "сесси", "диплом", "курсов", "пару", "выступ", "боюсь", "страх", "провал", "оценк", "подготов"],
+        title: "Перед экзаменом, защитой или важным выступлением",
+        tips: [
+          "Волнение только мешает соображать — отнеситесь к проверке как к театральной сцене, где вы главный актёр.",
+          "Даже если знаете не всё, отвечайте уверенно, живо и с опорой на логику.",
+          "Если попался каверзный вопрос, переведите разговор на ту часть темы, в которой вы сильны."
+        ],
+        story: "В III действии пьесы Фигаро попадает на настоящий судебный процесс из-за старого долга, но выстраивает защиту так блестяще, что ставит судью в тупик.",
         quote: "«Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».",
         author: "Фигаро, действие I"
       },
-      rumors: {
-        title: "Как разрушить чужую интригу",
+      {
+        keywords: ["дедлайн", "опазд", "врем", "не успева", "срочн", "горит", "поздн", "спеш", "хаос", "завал"],
+        title: "Когда всё горит и времени совсем нет",
         tips: [
-          "Не оправдывайтесь — оправдания только подпитывают сплетни.",
-          "Сведите интриганов лицом к лицу, чтобы они сами запутались в своих словах.",
-          "Доверяйте близким напрямую, а не чужим запискам и намекам."
+          "Отбросьте идеальные планы — действуйте по ситуации и импровизируйте.",
+          "Подключите друзей или союзников: вместе за час можно сделать то, на что в одиночку уйдёт неделя.",
+          "Не тратьте минуты на самобичевание — сразу беритесь за самый важный шаг."
         ],
-        quote: "«Интрига? В ней я как рыба в воде! Дайте повод — и я переверну весь замок».",
+        story: "Вся комедия «Безумный день» укладывается ровно в 24 часа: за одни сутки Фигаро успевает расстроить заговор графа, выиграть суд и сыграть свадьбу.",
+        quote: "«В безумный день побеждает не тот, кто долго думает, а тот, кто быстрее всех соображает».",
+        author: "По мотивам «Безумного дня»"
+      },
+      {
+        keywords: ["сплетн", "слух", "интриг", "преда", "подстав", "враг", "завист", "врут", "ложь", "обман", "ссор", "друг", "подруг"],
+        title: "Вокруг плетут интриги или распускают слухи",
+        tips: [
+          "Никогда не оправдывайтесь перед сплетниками — оправдания делают ложь правдоподобнее.",
+          "Сведите интриганов лицом к лицу, чтобы они сами запутались в своих версиях.",
+          "Проверяйте любую информацию прежде, чем злиться на близких."
+        ],
+        story: "В замке Альмавивы все плели интриги друг против друга, но Фигаро перепутал им карты так, что заговорщики сами попали в свою же ловушку.",
+        quote: "«Интрига? В ней я как рыба в воде! Дайте мне только повод — и я переверну всё вверх дном».",
         author: "По мотивам комедии Бомарше"
       },
-      future: {
-        title: "Когда ищешь свое место в жизни",
+      {
+        keywords: ["смысл", "жизн", "будущ", "професс", "работ", "кем стать", "выбор", "путь", "потерял", "скучн", "лен", "мотивац", "устал"],
+        title: "Когда ищешь свой путь или опускаются руки",
         tips: [
-          "Не бойтесь пробовать разное: сам автор пьесы Бомарше был часовщиком, музыкантом, дипломатом и писателем.",
-          "Любую неудачу воспринимайте как поворот сюжета, а не конец истории.",
-          "Делайте ставку на свой ум и смекалку — это капитал, который всегда с вами."
+          "Не бойтесь менять профессии и пробовать новое — ни один опыт не бывает лишним.",
+          "Если одна дверь закрылась, не стучите в неё вечно — обойдите дом с другой стороны.",
+          "Сохраняйте любопытство к жизни и чувство юмора даже в самые серые дни."
         ],
+        story: "До того как написать «Женитьбу Фигаро» в 46 лет, Бомарше сменил десяток занятий: делал часы, учил принцесс музыке, выполнял тайные поручения и торговал.",
+        quote: "«Я был всем: автором, цирюльником, лекарем, поэтом — и везде оставался самим собой».",
+        author: "Фигаро, действие V"
+      },
+      {
+        keywords: ["запре", "цензур", "свобод", "правил", "критик", "мнен", "молчат", "правд", "спорит"],
+        title: "Когда вам запрещают говорить правду или мешают идеям",
+        tips: [
+          "Если нельзя сказать прямо — скажите через иронию, шутку или метафору.",
+          "Хорошая идея всё равно пробьёт себе дорогу, даже если поначалу её не принимают.",
+          "Не бойтесь конструктивной критики — она делает вашу позицию только сильнее."
+        ],
+        story: "Король Людовик XVI запрещал ставить «Женитьбу Фигаро» 6 лет, но запрет только подогрел интерес: на премьере зрители выламывали двери театра.",
         quote: "«Без свободы критики никакая похвала не может быть приятна».",
         author: "Фигаро, действие V"
       }
+    ];
+
+    const fallbackAdvice = {
+      title: "Универсальное правило Фигаро",
+      tips: [
+        "Не воспринимайте проблему как трагедию — посмотрите на неё как на увлекательную задачку.",
+        "В любой запутанной истории ищите нестандартный ход, которого от вас никто не ждёт.",
+        "Опирайтесь на собственный ум, чувство юмора и поддержку верных людей."
+      ],
+      story: "В комедии Бомарше «Безумный день, или Женитьба Фигаро» герой сталкивается с десятком проблем за одни сутки и выходит победителем благодаря находчивости.",
+      quote: "«Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».",
+      author: "Фигаро, действие I"
     };
 
-    function openChoices() {
-      document.getElementById("screen-home").classList.add("hidden");
-      document.getElementById("screen-result").classList.add("hidden");
-      document.getElementById("screen-choices").classList.remove("hidden");
+    function fillTag(text) {
+      document.getElementById("question-input").value = text;
     }
 
-    function goHome() {
-      document.getElementById("screen-choices").classList.add("hidden");
-      document.getElementById("screen-result").classList.add("hidden");
-      document.getElementById("screen-home").classList.remove("hidden");
-    }
+    function findAnswer() {
+      const rawInput = document.getElementById("question-input").value.trim();
+      if (!rawInput) {
+        document.getElementById("question-input").focus();
+        return;
+      }
 
-    function showAdvice(key) {
-      const item = data[key];
-      document.getElementById("res-title").innerText = item.title;
+      const query = rawInput.toLowerCase();
+      let bestMatch = null;
+      let maxHits = 0;
+
+      knowledgeBase.forEach(item => {
+        let hits = 0;
+        item.keywords.forEach(word => {
+          if (query.includes(word)) {
+            hits++;
+          }
+        });
+        if (hits > maxHits) {
+          maxHits = hits;
+          bestMatch = item;
+        }
+      });
+
+      const result = bestMatch || fallbackAdvice;
+
+      document.getElementById("user-q-display").innerText = "Ваш вопрос: «" + rawInput + "»";
+      document.getElementById("res-title").innerText = result.title;
 
       const list = document.getElementById("res-list");
       list.innerHTML = "";
-      item.tips.forEach(text => {
+      result.tips.forEach(tip => {
         const li = document.createElement("li");
-        li.innerText = text;
+        li.innerText = tip;
         list.appendChild(li);
       });
 
-      document.getElementById("res-quote").innerText = item.quote;
-      document.getElementById("res-author").innerText = item.author;
+      document.getElementById("res-story").innerText = result.story;
+      document.getElementById("res-quote").innerText = result.quote;
+      document.getElementById("res-author").innerText = result.author;
 
-      document.getElementById("screen-choices").classList.add("hidden");
-      document.getElementById("screen-result").classList.remove("hidden");
+      document.getElementById("screen-ask").classList.add("hidden");
+      document.getElementById("screen-answer").classList.remove("hidden");
+    }
+
+    function askAgain() {
+      document.getElementById("question-input").value = "";
+      document.getElementById("screen-answer").classList.add("hidden");
+      document.getElementById("screen-ask").classList.remove("hidden");
     }
   </script>
 </body>
