@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DANTE TRAVEL — Загробный тревел-сервис</title>
+  <title>FIGARO & CO — Агентство нестандартных решений</title>
   <style>
     :root {
       --bg: #000000;
@@ -11,10 +11,10 @@
       --surface-elevated: #111615;
       --emerald: #1B594E;
       --emerald-light: #277a6b;
-      --silver: #d4d8d7;
+      --silver: #e2e6e5;
       --silver-muted: #8a9491;
       --border: #1f2927;
-      --accent-gold: #c5a86a;
+      --gold: #c9a96e;
     }
 
     * {
@@ -50,11 +50,11 @@
     }
 
     .brand {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--silver);
+      color: #ffffff;
     }
 
     .brand span {
@@ -79,11 +79,19 @@
       margin-bottom: 20px;
     }
 
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
     h1 {
       font-size: 26px;
       font-weight: 600;
       line-height: 1.25;
-      letter-spacing: -0.01em;
       margin-bottom: 14px;
       color: #ffffff;
     }
@@ -92,6 +100,31 @@
       font-size: 15px;
       color: var(--silver-muted);
       margin-bottom: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--silver-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
     }
 
     .btn {
@@ -107,7 +140,7 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 3px;
-      transition: background-color 0.2s ease, transform 0.1s ease;
+      transition: background-color 0.2s ease;
       text-align: center;
     }
 
@@ -115,15 +148,11 @@
       background-color: var(--emerald-light);
     }
 
-    .btn:active {
-      transform: scale(0.99);
-    }
-
     .btn-outline {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--silver-muted);
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .btn-outline:hover {
@@ -132,157 +161,110 @@
       background: transparent;
     }
 
-    .progress-bar {
-      width: 100%;
-      height: 3px;
-      background: var(--border);
-      margin-bottom: 22px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--emerald-light);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .step-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--emerald-light);
-      margin-bottom: 8px;
-    }
-
-    .question-text {
-      font-size: 19px;
-      font-weight: 500;
-      color: #ffffff;
-      margin-bottom: 20px;
-    }
-
-    .options {
+    .case-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .option-btn {
+    .case-btn {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       color: var(--silver);
-      padding: 14px 16px;
+      padding: 16px;
       text-align: left;
-      font-size: 14px;
-      line-height: 1.45;
       cursor: pointer;
       border-radius: 3px;
       transition: all 0.18s ease;
     }
 
-    .option-btn:hover {
+    .case-btn:hover {
       border-color: var(--emerald-light);
       background: #131c1a;
-      color: #ffffff;
     }
 
-    /* Посадочный талон */
-    .ticket {
+    .case-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .case-sub {
+      font-size: 13px;
+      color: var(--silver-muted);
+    }
+
+    /* Карточка решения */
+    .dossier {
       background: var(--surface);
       border: 1px solid var(--emerald);
       border-radius: 4px;
       overflow: hidden;
     }
 
-    .ticket-header {
+    .dossier-header {
       background: var(--emerald);
       color: #ffffff;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       font-weight: 700;
     }
 
-    .ticket-body {
+    .dossier-body {
       padding: 24px 20px;
     }
 
-    .ticket-zone {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
-    }
-
-    .ticket-title {
-      font-size: 24px;
+    .solution-title {
+      font-size: 22px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 16px;
     }
 
-    .ticket-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      padding: 14px 0;
-      border-top: 1px dashed var(--border);
-      border-bottom: 1px dashed var(--border);
-      margin-bottom: 18px;
+    .steps {
+      list-style: none;
+      margin-bottom: 20px;
     }
 
-    .meta-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--silver-muted);
-      margin-bottom: 3px;
-    }
-
-    .meta-value {
+    .steps li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 12px;
       font-size: 14px;
-      font-weight: 600;
-      color: #ffffff;
+      color: var(--silver);
     }
 
-    .contrapasso-box {
-      background: var(--surface-elevated);
-      border-left: 3px solid var(--emerald-light);
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-
-    .contrapasso-box strong {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--emerald-light);
-      margin-bottom: 5px;
+    .steps li::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
     }
 
     blockquote {
       font-style: italic;
       font-size: 14px;
       color: var(--silver-muted);
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      background: #050706;
-      margin-bottom: 20px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--emerald-light);
+      background: var(--surface-elevated);
+      margin-bottom: 18px;
     }
 
     blockquote cite {
       display: block;
       font-style: normal;
       font-size: 12px;
-      color: var(--accent-gold);
+      color: var(--gold);
       margin-top: 8px;
     }
 
@@ -302,276 +284,131 @@
 
   <div class="container">
     <header>
-      <div class="brand">DANTE <span>TRAVEL</span></div>
-      <div class="badge">EST. 1321</div>
+      <div class="brand">FIGARO <span>& CO</span></div>
+      <div class="badge">СЕВИЛЬЯ • 1778</div>
     </header>
 
-    <!-- ЭКРАН 1: СТАРТ -->
-    <section id="screen-start" class="card">
-      <div class="step-label">Тревел-навигатор по загробному миру</div>
-      <h1>Узнай свой маршрут по «Божественной комедии»</h1>
+    <!-- ЭКРАН 1: ПРЕЗЕНТАЦИЯ АГЕНТСТВА -->
+    <section id="screen-home" class="card">
+      <div class="eyebrow">Консьерж-сервис нестандартных решений</div>
+      <h1>«Фигаро здесь, Фигаро там»: решим любую вашу проблему за 24 часа</h1>
       <p class="subtitle">
-        Данте Алигьери составил самый точный путеводитель в истории мировой литературы, распределив всех людей по строгому принципу воздаяния. Ответьте на 5 вопросов и получите персональный посадочный талон.
+        Влиятельный начальник вставляет палки в колеса? Горит дедлайн? Интриги угрожают вашему счастью? Основатель агентства Фигаро — цирюльник, драматург и мастер импровизации — превратит любой кризис в вашу победу.
       </p>
-      <button class="btn" onclick="startQuiz()">Оформить билет</button>
-    </section>
 
-    <!-- ЭКРАН 2: ТЕСТ -->
-    <section id="screen-quiz" class="card hidden">
-      <div class="progress-bar">
-        <div id="progress-fill" class="progress-fill"></div>
-      </div>
-      <div id="step-label" class="step-label">Вопрос 1 из 5</div>
-      <div id="question-text" class="question-text"></div>
-      <div id="options-container" class="options"></div>
-    </section>
-
-    <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
-    <section id="screen-result" class="hidden">
-      <div class="ticket">
-        <div class="ticket-header">
-          <span>BOARDING PASS // INFERNO-PARADISO</span>
-          <span id="ticket-code">№ 1300</span>
+      <div class="stats-row">
+        <div>
+          <div class="stat-num">24 ч</div>
+          <div class="stat-label">На любой кейс</div>
         </div>
-        <div class="ticket-body">
-          <div id="res-zone" class="ticket-zone"></div>
-          <div id="res-title" class="ticket-title"></div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Силой остроумия</div>
+        </div>
+        <div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">Скучных правил</div>
+        </div>
+      </div>
 
-          <div class="ticket-grid">
-            <div>
-              <div class="meta-label">Ваш гид</div>
-              <div id="res-guide" class="meta-value"></div>
-            </div>
-            <div>
-              <div class="meta-label">Диагноз по Данте</div>
-              <div id="res-sin" class="meta-value"></div>
-            </div>
-          </div>
+      <button class="btn" onclick="openCases()">Выбрать свою ситуацию</button>
+    </section>
 
-          <div class="contrapasso-box">
-            <strong>Принцип Контрапассо (Условия тура)</strong>
-            <span id="res-desc"></span>
-          </div>
+    <!-- ЭКРАН 2: ВЫБОР СИТУАЦИИ -->
+    <section id="screen-cases" class="card hidden">
+      <div class="eyebrow">Шаг 1 из 1 • Диагностика</div>
+      <h1>С какой задачей вы пришли к Фигаро?</h1>
+      <p class="subtitle">Выберите сценарий, который ближе всего к вашей текущей ситуации:</p>
+
+      <div class="case-list">
+        <button class="case-btn" onclick="showSolution('boss')">
+          <div class="case-title">1. Влиятельный человек злоупотребляет властью</div>
+          <div class="case-sub">Начальник или преподаватель давит статусом и мешает вашим планам</div>
+        </button>
+
+        <button class="case-btn" onclick="showSolution('deadline')">
+          <div class="case-title">2. Полный провал по срокам и внезапная проверка</div>
+          <div class="case-sub">Нужно выкрутиться здесь и сейчас, имея минимум ресурсов</div>
+        </button>
+
+        <button class="case-btn" onclick="showSolution('rumors')">
+          <div class="case-title">3. Вокруг вас плетут интриги и распускают слухи</div>
+          <div class="case-sub">Кто-то пытается поссорить вас с близкими или подставить</div>
+        </button>
+
+        <button class="case-btn" onclick="showSolution('future')">
+          <div class="case-title">4. Непонятно, куда двигаться дальше по жизни</div>
+          <div class="case-sub">Вы перепробовали разные профессии и ищете свое место</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: ПЛАН ОТ ФИГАРО -->
+    <section id="screen-result" class="hidden">
+      <div class="dossier">
+        <div class="dossier-header">
+          <span>СЕКРЕТНЫЙ ПРОТОКОЛ № 1784</span>
+          <span>СТАТУС: ОДОБРЕНО</span>
+        </div>
+        <div class="dossier-body">
+          <div class="eyebrow">Персональная стратегия</div>
+          <div id="sol-title" class="solution-title"></div>
+
+          <ul id="sol-steps" class="steps"></ul>
 
           <blockquote>
-            <span id="res-quote"></span>
-            <cite id="res-cite"></cite>
+            <span id="sol-quote"></span>
+            <cite id="sol-cite"></cite>
           </blockquote>
 
-          <button class="btn btn-outline" onclick="resetQuiz()">Пройти заново</button>
+          <button class="btn btn-outline" onclick="openCases()">Выбрать другую ситуацию</button>
         </div>
       </div>
     </section>
 
     <footer>
-      Спецпроект по истории мировой литературы • Данте Алигьери «Божественная комедия»
+      Промо-проект к комедии Пьера Бомарше «Безумный день, или Женитьба Фигаро»
     </footer>
   </div>
 
   <script>
-    const questions = [
-      {
-        text: "Вам нужно сдать сложный зачет, к которому вы не успели подготовиться. Ваши действия?",
-        options: [
-          { text: "Честно признаюсь или пойду на пересдачу, но сдам сам", type: "paradise" },
-          { text: "Заготовлю идеальные шпаргалки и незаметно спишу", type: "fraud" },
-          { text: "Буду громко спорить с преподавателем и доказывать, что вопросы некорректные", type: "wrath" },
-          { text: "Подговорю одногруппника отвлечь преподавателя, а потом свалю вину на него", type: "treachery" }
-        ]
+    const solutions = {
+      boss: {
+        title: "Операция «Зеркало для графа»",
+        steps: [
+          "Не вступайте в лобовой спор: у противника выше должность, но у вас — быстрее работает голова.",
+          "Сыграйте на его самолюбии: позвольте ему думать, что он контролирует ситуацию, пока вы меняете декорации.",
+          "Поймайте оппонента на его же собственных правилах и при свидетелях — публичная ирония обезоруживает лучше любого скандала."
+        ],
+        quote: "«Вы потрудились только родиться, и больше ничего! В то время как я, черт возьми, затерянный в безвестной толпе, должен был развернуть столько знаний и расчета, чтобы только существовать!»",
+        cite: "— Монолог Фигаро (Действие V, явление 3)"
       },
-      {
-        text: "Знакомый просит оценить его откровенно слабый проект или творческую работу. Что скажете?",
-        options: [
-          { text: "Скажу в глаза восторженные комплименты, чтобы получить от него выгоду", type: "fraud" },
-          { text: "Мягко укажу на ошибки и помогу их исправить", type: "paradise" },
-          { text: "Разнесу в пух и прах, не сдерживая эмоций", type: "wrath" },
-          { text: "Промолчу и сделаю вид, что вообще не видел сообщение", type: "limbo" }
-        ]
+      deadline: {
+        title: "Протокол «Безумный день»",
+        steps: [
+          "Откажитесь от паники: когда времени в обрез, импровизация работает надежнее громоздких планов.",
+          "Объедините усилия с союзниками — в одиночку не вытянуть даже гению, а слаженная команда творит чудеса.",
+          "Если потеряли документ или забыли деталь — действуйте с абсолютной уверенностью, будто так и было задумано."
+        ],
+        quote: "«Я спешу посмеяться над всем, иначе мне пришлось бы заплакать».",
+        cite: "— Фигаро (Действие I, явление 2)"
       },
-      {
-        text: "Вам случайно перевели крупную сумму денег по ошибке. Как поступите?",
-        options: [
-          { text: "Сразу свяжусь с банком или отправителем и верну", type: "paradise" },
-          { text: "Подожду: если никто не спохватится за месяц — оставлю себе", type: "purgatory" },
-          { text: "Сразу потрачу на дорогие вещи и вкусную еду, пока не заблокировали", type: "greed" },
-          { text: "Придумаю схему, как запутать следы перевода", type: "fraud" }
-        ]
+      rumors: {
+        title: "Контринтрига «Свадебный переполох»",
+        steps: [
+          "Не оправдывайтесь перед сплетниками — оправдания только придают вес чужой выдумке.",
+          "Устройте интриганам очную ставку: перепутайте им карты так, чтобы они сами запутались в собственных версиях.",
+          "Доверяйте тем, кто рядом с вами в деле, а не анонимным запискам и чужим пересудам."
+        ],
+        quote: "«Интрига? В ней я как рыба в воде! Дайте мне только повод — и я переверну весь замок вверх дном».",
+        cite: "— По мотивам комедии П. Бомарше «Женитьба Фигаро»"
       },
-      {
-        text: "В споре выясняется, что вы были неправы. Ваша реакция?",
-        options: [
-          { text: "Признаю ошибку — истина дороже самолюбия", type: "paradise" },
-          { text: "Буду стоять на своем до конца, даже если факты против меня", type: "wrath" },
-          { text: "Сделаю вид, что я с самого начала имел в виду именно это", type: "fraud" },
-          { text: "Мне в целом безразлично, кто прав в этих спорах", type: "limbo" }
-        ]
-      },
-      {
-        text: "Что для вас является главным двигателем в жизни?",
-        options: [
-          { text: "Познание мира, честный труд и внутреннее развитие", type: "paradise" },
-          { text: "Материальный комфорт, статус и накопление ресурсов", type: "greed" },
-          { text: "Умение переиграть систему и выйти сухим из любой ситуации", type: "fraud" },
-          { text: "Спокойствие без лишних потрясений и обязательств", type: "limbo" }
-        ]
-      }
-    ];
-
-    const results = {
-      paradise: {
-        code: "№ 001-PAR",
-        zone: "Локация: Рай • Девять небесных сфер",
-        title: "Эмпирей (VIP-доступ)",
-        guide: "Беатриче",
-        sin: "Стремление к истине",
-        desc: "Ваш маршрут проходит мимо Ада и Чистилища. Вы движетесь через сферы Луны, Солнца и неподвижных звезд к чистому свету и гармонии, где разум и воля находятся в полном согласии.",
-        quote: "«Любовь, что движет солнца и светила».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Рай, Песнь XXXIII)"
-      },
-      limbo: {
-        code: "№ 101-INF",
-        zone: "Локация: Ад • Первый круг",
-        title: "Лимб (Интеллектуальный лаунж)",
-        guide: "Вергилий",
-        sin: "Созерцательность и бездействие",
-        desc: "Здесь нет физических мук — только вечная светлая печаль и философские беседы в компании Гомера, Аристотеля и Платона. Идеальное место для тех, кто предпочитал наблюдать за жизнью со стороны.",
-        quote: "«Мы не в мученьях, но в тоске живем, / И без надежды жаждем без конца».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь IV)"
-      },
-      purgatory: {
-        code: "№ 204-PUR",
-        zone: "Локация: Чистилище • Семь уступов",
-        title: "Гора Чистилища (Реабилитация)",
-        guide: "Вергилий и Стаций",
-        sin: "Незначительные слабости",
-        desc: "Вы не безнадежны: вам предстоит восхождение по семи уступам горы в Южном полушарии. С каждым пройденным уровнем с вашего лба будет стираться по одной букве греха, пока путь в Рай не станет открыт.",
-        quote: "«Здесь человек себя очистить может / И стать достойным к небу воспарить».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Чистилище, Песнь I)"
-      },
-      greed: {
-        code: "№ 404-INF",
-        zone: "Локация: Ад • Третий и Четвертый круги",
-        title: "Круг Скупых и Расточителей",
-        guide: "Вергилий",
-        sin: "Неумеренность и страсть к вещам",
-        desc: "По закону контрапассо те, кто не знал меры в тратах или накоплениях, вечно толкают грудью огромные каменные глыбы навстречу друг другу, сталкиваясь и выкрикивая взаимные упреки.",
-        quote: "«Зачем копить? Зачем бросать?» — кричали / Они друг другу, снова разойдясь».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь VII)"
-      },
-      wrath: {
-        code: "№ 505-INF",
-        zone: "Локация: Ад • Пятый круг",
-        title: "Стигийское болото",
-        guide: "Вергилий и Флегий",
-        sin: "Гневливость и вспыльчивость",
-        desc: "Те, кто при жизни позволял гневу затуманить разум, вязнут в кипящей грязи Стигийского болота и в вечной ярости рвут друг друга зубами, не в силах остановиться.",
-        quote: "«Мы были мрачны в сладостном краю, / Где солнце светит, нося дым в утробе; / Теперь мы в черном иле слезы льем».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь VII)"
-      },
-      fraud: {
-        code: "№ 808-INF",
-        zone: "Локация: Ад • Восьмой круг",
-        title: "Злые Щели (Малебольдже)",
-        guide: "Вергилий",
-        sin: "Обман, лесть и хитрость",
-        desc: "Самый продуманный сектор для тех, кто использовал свой интеллект для манипуляций. Льстецы здесь утопают в нечистотах, а лицемеры вечно шагают в тяжелых свинцовых мантиях, позолоченных лишь снаружи.",
-        quote: "«Снаружи золотые, так что взгляд / Ослеплен блеском; но внутри — свинцовы».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь XXIII)"
-      },
-      treachery: {
-        code: "№ 909-INF",
-        zone: "Локация: Ад • Девятый круг",
-        title: "Ледяное озеро Коцит",
-        guide: "Вергилий",
-        sin: "Предательство доверия",
-        desc: "На самом дне Ада вопреки мифам горит не огонь, а царит вечный холод. Те, чье сердце при жизни было ледяным по отношению к близким, вмерзают в прозрачный лед Коцита.",
-        quote: "«Там, где лежат предатели во льду, / Глубокий мрак и вечная стужа».",
-        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь XXXII)"
-      }
-    };
-
-    let currentStep = 0;
-    let scores = {
-      paradise: 0,
-      limbo: 0,
-      purgatory: 0,
-      greed: 0,
-      wrath: 0,
-      fraud: 0,
-      treachery: 0
-    };
-
-    function startQuiz() {
-      document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-quiz").classList.remove("hidden");
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const q = questions[currentStep];
-      const progress = ((currentStep) / questions.length) * 100;
-      document.getElementById("progress-fill").style.width = progress + "%";
-      document.getElementById("step-label").innerText = `Вопрос ${currentStep + 1} из ${questions.length}`;
-      document.getElementById("question-text").innerText = q.text;
-
-      const container = document.getElementById("options-container");
-      container.innerHTML = "";
-
-      q.options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.innerText = opt.text;
-        btn.onclick = () => selectOption(opt.type);
-        container.appendChild(btn);
-      });
-    }
-
-    function selectOption(type) {
-      scores[type] += 1;
-      currentStep++;
-
-      if (currentStep < questions.length) {
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      document.getElementById("screen-quiz").classList.add("hidden");
-      document.getElementById("screen-result").classList.remove("hidden");
-
-      // Приоритет тяжести грехов по Данте при равенстве баллов
-      const priority = ["treachery", "fraud", "wrath", "greed", "limbo", "purgatory", "paradise"];
-      let bestType = "purgatory";
-      let maxScore = -1;
-
-      priority.forEach(type => {
-        if (scores[type] > maxScore) {
-          maxScore = scores[type];
-          bestType = type;
-        }
-      });
-
-      const res = results[bestType];
-      document.getElementById("ticket-code").innerText = res.code;
-      document.getElementById("res-zone").innerText = res.zone;
-      document.getElementById("res-title").innerText = res.title;
-      document.getElementById("res-guide").innerText = res.guide;
-      document.getElementById("res-sin").innerText = res.sin;
-      document.getElementById("res-desc").innerText = res.desc;
-      document.getElementById("res-quote").innerText = res.quote;
-      document.getElementById("res-cite").innerText = res.cite;
-    }
-
-    function resetQuiz() {
-      currentStep = 0;
-      for (let key in scores) {
-        scores[key] = 0;
-      }
-      document.getElementById("screen-result").classList.add("hidden");
-      document.getElementById("screen-start").classList.remove("hidden");
-    }
-  </script>
-</body>
-</html>
+      future: {
+        title: "Маршрут «Селф-мейд XVIII века»",
+        steps: [
+          "Не бойтесь менять сферы: сам автор пьесы Пьер Бомарше был часовщиком, музыкантом, коммерсантом, дипломатом и драматургом.",
+          "Относитесь к неудачам как к опыту: каждая закрытая дверь открывает вход в более интересную авантюру.",
+          "Делайте ставку на собственный ум, энергию и чувство юмора — это единственный капитал, который нельзя отнять."
+        ],
+        quote: "«Без свободы критики никакая похвала не может быть приятна».",
+        cite
