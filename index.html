@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANTE TRAVEL — Загробный тревел-сервис</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0d0c;
+      --surface-elevated: #111615;
+      --emerald: #1B594E;
+      --emerald-light: #277a6b;
+      --silver: #d4d8d7;
+      --silver-muted: #8a9491;
+      --border: #1f2927;
+      --accent-gold: #c5a86a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--silver);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .brand span {
+      color: var(--emerald-light);
+    }
+
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--emerald);
+      color: var(--emerald-light);
+      border-radius: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 22px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    p.subtitle {
+      font-size: 15px;
+      color: var(--silver-muted);
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background-color: var(--emerald);
+      color: #ffffff;
+      border: 1px solid var(--emerald-light);
+      padding: 15px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--emerald-light);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--silver-muted);
+      margin-top: 12px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--silver-muted);
+      color: #ffffff;
+      background: transparent;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald-light);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .step-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--emerald-light);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 19px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.45;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--emerald-light);
+      background: #131c1a;
+      color: #ffffff;
+    }
+
+    /* Посадочный талон */
+    .ticket {
+      background: var(--surface);
+      border: 1px solid var(--emerald);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .ticket-header {
+      background: var(--emerald);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .ticket-body {
+      padding: 24px 20px;
+    }
+
+    .ticket-zone {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .ticket-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 18px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--silver-muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .contrapasso-box {
+      background: var(--surface-elevated);
+      border-left: 3px solid var(--emerald-light);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .contrapasso-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--emerald-light);
+      margin-bottom: 5px;
+    }
+
+    blockquote {
+      font-style: italic;
+      font-size: 14px;
+      color: var(--silver-muted);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      background: #050706;
+      margin-bottom: 20px;
+    }
+
+    blockquote cite {
+      display: block;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--accent-gold);
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--silver-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">DANTE <span>TRAVEL</span></div>
+      <div class="badge">EST. 1321</div>
+    </header>
+
+    <!-- ЭКРАН 1: СТАРТ -->
+    <section id="screen-start" class="card">
+      <div class="step-label">Тревел-навигатор по загробному миру</div>
+      <h1>Узнай свой маршрут по «Божественной комедии»</h1>
+      <p class="subtitle">
+        Данте Алигьери составил самый точный путеводитель в истории мировой литературы, распределив всех людей по строгому принципу воздаяния. Ответьте на 5 вопросов и получите персональный посадочный талон.
+      </p>
+      <button class="btn" onclick="startQuiz()">Оформить билет</button>
+    </section>
+
+    <!-- ЭКРАН 2: ТЕСТ -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="step-label" class="step-label">Вопрос 1 из 5</div>
+      <div id="question-text" class="question-text"></div>
+      <div id="options-container" class="options"></div>
+    </section>
+
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
+    <section id="screen-result" class="hidden">
+      <div class="ticket">
+        <div class="ticket-header">
+          <span>BOARDING PASS // INFERNO-PARADISO</span>
+          <span id="ticket-code">№ 1300</span>
+        </div>
+        <div class="ticket-body">
+          <div id="res-zone" class="ticket-zone"></div>
+          <div id="res-title" class="ticket-title"></div>
+
+          <div class="ticket-grid">
+            <div>
+              <div class="meta-label">Ваш гид</div>
+              <div id="res-guide" class="meta-value"></div>
+            </div>
+            <div>
+              <div class="meta-label">Диагноз по Данте</div>
+              <div id="res-sin" class="meta-value"></div>
+            </div>
+          </div>
+
+          <div class="contrapasso-box">
+            <strong>Принцип Контрапассо (Условия тура)</strong>
+            <span id="res-desc"></span>
+          </div>
+
+          <blockquote>
+            <span id="res-quote"></span>
+            <cite id="res-cite"></cite>
+          </blockquote>
+
+          <button class="btn btn-outline" onclick="resetQuiz()">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Спецпроект по истории мировой литературы • Данте Алигьери «Божественная комедия»
+    </footer>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "Вам нужно сдать сложный зачет, к которому вы не успели подготовиться. Ваши действия?",
+        options: [
+          { text: "Честно признаюсь или пойду на пересдачу, но сдам сам", type: "paradise" },
+          { text: "Заготовлю идеальные шпаргалки и незаметно спишу", type: "fraud" },
+          { text: "Буду громко спорить с преподавателем и доказывать, что вопросы некорректные", type: "wrath" },
+          { text: "Подговорю одногруппника отвлечь преподавателя, а потом свалю вину на него", type: "treachery" }
+        ]
+      },
+      {
+        text: "Знакомый просит оценить его откровенно слабый проект или творческую работу. Что скажете?",
+        options: [
+          { text: "Скажу в глаза восторженные комплименты, чтобы получить от него выгоду", type: "fraud" },
+          { text: "Мягко укажу на ошибки и помогу их исправить", type: "paradise" },
+          { text: "Разнесу в пух и прах, не сдерживая эмоций", type: "wrath" },
+          { text: "Промолчу и сделаю вид, что вообще не видел сообщение", type: "limbo" }
+        ]
+      },
+      {
+        text: "Вам случайно перевели крупную сумму денег по ошибке. Как поступите?",
+        options: [
+          { text: "Сразу свяжусь с банком или отправителем и верну", type: "paradise" },
+          { text: "Подожду: если никто не спохватится за месяц — оставлю себе", type: "purgatory" },
+          { text: "Сразу потрачу на дорогие вещи и вкусную еду, пока не заблокировали", type: "greed" },
+          { text: "Придумаю схему, как запутать следы перевода", type: "fraud" }
+        ]
+      },
+      {
+        text: "В споре выясняется, что вы были неправы. Ваша реакция?",
+        options: [
+          { text: "Признаю ошибку — истина дороже самолюбия", type: "paradise" },
+          { text: "Буду стоять на своем до конца, даже если факты против меня", type: "wrath" },
+          { text: "Сделаю вид, что я с самого начала имел в виду именно это", type: "fraud" },
+          { text: "Мне в целом безразлично, кто прав в этих спорах", type: "limbo" }
+        ]
+      },
+      {
+        text: "Что для вас является главным двигателем в жизни?",
+        options: [
+          { text: "Познание мира, честный труд и внутреннее развитие", type: "paradise" },
+          { text: "Материальный комфорт, статус и накопление ресурсов", type: "greed" },
+          { text: "Умение переиграть систему и выйти сухим из любой ситуации", type: "fraud" },
+          { text: "Спокойствие без лишних потрясений и обязательств", type: "limbo" }
+        ]
+      }
+    ];
+
+    const results = {
+      paradise: {
+        code: "№ 001-PAR",
+        zone: "Локация: Рай • Девять небесных сфер",
+        title: "Эмпирей (VIP-доступ)",
+        guide: "Беатриче",
+        sin: "Стремление к истине",
+        desc: "Ваш маршрут проходит мимо Ада и Чистилища. Вы движетесь через сферы Луны, Солнца и неподвижных звезд к чистому свету и гармонии, где разум и воля находятся в полном согласии.",
+        quote: "«Любовь, что движет солнца и светила».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Рай, Песнь XXXIII)"
+      },
+      limbo: {
+        code: "№ 101-INF",
+        zone: "Локация: Ад • Первый круг",
+        title: "Лимб (Интеллектуальный лаунж)",
+        guide: "Вергилий",
+        sin: "Созерцательность и бездействие",
+        desc: "Здесь нет физических мук — только вечная светлая печаль и философские беседы в компании Гомера, Аристотеля и Платона. Идеальное место для тех, кто предпочитал наблюдать за жизнью со стороны.",
+        quote: "«Мы не в мученьях, но в тоске живем, / И без надежды жаждем без конца».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь IV)"
+      },
+      purgatory: {
+        code: "№ 204-PUR",
+        zone: "Локация: Чистилище • Семь уступов",
+        title: "Гора Чистилища (Реабилитация)",
+        guide: "Вергилий и Стаций",
+        sin: "Незначительные слабости",
+        desc: "Вы не безнадежны: вам предстоит восхождение по семи уступам горы в Южном полушарии. С каждым пройденным уровнем с вашего лба будет стираться по одной букве греха, пока путь в Рай не станет открыт.",
+        quote: "«Здесь человек себя очистить может / И стать достойным к небу воспарить».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Чистилище, Песнь I)"
+      },
+      greed: {
+        code: "№ 404-INF",
+        zone: "Локация: Ад • Третий и Четвертый круги",
+        title: "Круг Скупых и Расточителей",
+        guide: "Вергилий",
+        sin: "Неумеренность и страсть к вещам",
+        desc: "По закону контрапассо те, кто не знал меры в тратах или накоплениях, вечно толкают грудью огромные каменные глыбы навстречу друг другу, сталкиваясь и выкрикивая взаимные упреки.",
+        quote: "«Зачем копить? Зачем бросать?» — кричали / Они друг другу, снова разойдясь».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь VII)"
+      },
+      wrath: {
+        code: "№ 505-INF",
+        zone: "Локация: Ад • Пятый круг",
+        title: "Стигийское болото",
+        guide: "Вергилий и Флегий",
+        sin: "Гневливость и вспыльчивость",
+        desc: "Те, кто при жизни позволял гневу затуманить разум, вязнут в кипящей грязи Стигийского болота и в вечной ярости рвут друг друга зубами, не в силах остановиться.",
+        quote: "«Мы были мрачны в сладостном краю, / Где солнце светит, нося дым в утробе; / Теперь мы в черном иле слезы льем».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь VII)"
+      },
+      fraud: {
+        code: "№ 808-INF",
+        zone: "Локация: Ад • Восьмой круг",
+        title: "Злые Щели (Малебольдже)",
+        guide: "Вергилий",
+        sin: "Обман, лесть и хитрость",
+        desc: "Самый продуманный сектор для тех, кто использовал свой интеллект для манипуляций. Льстецы здесь утопают в нечистотах, а лицемеры вечно шагают в тяжелых свинцовых мантиях, позолоченных лишь снаружи.",
+        quote: "«Снаружи золотые, так что взгляд / Ослеплен блеском; но внутри — свинцовы».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь XXIII)"
+      },
+      treachery: {
+        code: "№ 909-INF",
+        zone: "Локация: Ад • Девятый круг",
+        title: "Ледяное озеро Коцит",
+        guide: "Вергилий",
+        sin: "Предательство доверия",
+        desc: "На самом дне Ада вопреки мифам горит не огонь, а царит вечный холод. Те, чье сердце при жизни было ледяным по отношению к близким, вмерзают в прозрачный лед Коцита.",
+        quote: "«Там, где лежат предатели во льду, / Глубокий мрак и вечная стужа».",
+        cite: "— Данте Алигьери, «Божественная комедия» (Ад, Песнь XXXII)"
+      }
+    };
+
+    let currentStep = 0;
+    let scores = {
+      paradise: 0,
+      limbo: 0,
+      purgatory: 0,
+      greed: 0,
+      wrath: 0,
+      fraud: 0,
+      treachery: 0
+    };
+
+    function startQuiz() {
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-quiz").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentStep];
+      const progress = ((currentStep) / questions.length) * 100;
+      document.getElementById("progress-fill").style.width = progress + "%";
+      document.getElementById("step-label").innerText = `Вопрос ${currentStep + 1} из ${questions.length}`;
+      document.getElementById("question-text").innerText = q.text;
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt.text;
+        btn.onclick = () => selectOption(opt.type);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(type) {
+      scores[type] += 1;
+      currentStep++;
+
+      if (currentStep < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("screen-quiz").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+
+      // Приоритет тяжести грехов по Данте при равенстве баллов
+      const priority = ["treachery", "fraud", "wrath", "greed", "limbo", "purgatory", "paradise"];
+      let bestType = "purgatory";
+      let maxScore = -1;
+
+      priority.forEach(type => {
+        if (scores[type] > maxScore) {
+          maxScore = scores[type];
+          bestType = type;
+        }
+      });
+
+      const res = results[bestType];
+      document.getElementById("ticket-code").innerText = res.code;
+      document.getElementById("res-zone").innerText = res.zone;
+      document.getElementById("res-title").innerText = res.title;
+      document.getElementById("res-guide").innerText = res.guide;
+      document.getElementById("res-sin").innerText = res.sin;
+      document.getElementById("res-desc").innerText = res.desc;
+      document.getElementById("res-quote").innerText = res.quote;
+      document.getElementById("res-cite").innerText = res.cite;
+    }
+
+    function resetQuiz() {
+      currentStep = 0;
+      for (let key in scores) {
+        scores[key] = 0;
+      }
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-start").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
